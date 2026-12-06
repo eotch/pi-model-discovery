@@ -1,0 +1,32 @@
+{
+  "name": "pi-model-discovery",
+  "version": "0.1.0",
+  "description": "Pi extension that discovers models from an OpenAI-compatible /v1/models endpoint and registers them as selectable models",
+  "type": "module",
+  "keywords": ["pi-package", "pi", "pi-extension", "llm", "model-discovery", "openai"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eotch/pi-model-discovery"
+  },
+  "engines": {
+    "node": ">=23"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"]
+  },
+  "scripts": {
+    "smoke": "node scripts/smoke.ts",
+    "test": "node --test --experimental-test-coverage --test-reporter=spec test/",
+    "test:ci": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/"
+  }
+}

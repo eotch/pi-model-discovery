@@ -1,0 +1,33 @@
+name: Bug report
+description: Something is not working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including any error output.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Configure endpoint ...
+        2. Run /discover-models
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant config
+      description: Your model-discovery config (redact any API keys) and the endpoint server type/version (e.g. LM Studio, Ollama, mlx-engine).
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "pi version, node --version, extension version"
+    validations:
+      required: true
