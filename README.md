@@ -1,5 +1,8 @@
 # pi-model-discovery
 
+[![CI](https://github.com/eotch/pi-model-discovery/actions/workflows/ci.yml/badge.svg)](https://github.com/eotch/pi-model-discovery/actions/workflows/ci.yml)
+[![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/eotch/pi-model-discovery/actions/workflows/ci.yml)
+
 A [pi](https://pi.dev) extension that **automatically discovers models** from an
 OpenAI-compatible `/v1/models` endpoint and registers them as selectable models
 in pi's `/model` picker.
