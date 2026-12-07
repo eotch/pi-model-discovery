@@ -1,5 +1,5 @@
 {
-  "name": "pi-model-discovery",
+  "name": "@eotch/pi-model-discovery",
   "version": "0.1.0",
   "description": "Pi extension that discovers models from an OpenAI-compatible /v1/models endpoint and registers them as selectable models",
   "type": "module",
