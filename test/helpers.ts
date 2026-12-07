@@ -39,9 +39,9 @@ export async function startMockServer(
 	modelsRaw?: unknown,
 ): Promise<MockServer> {
 	const server = createServer((req, res) => {
-		const u = new URL(req.url ?? "/", "http://localhost");
+		const u = new URL(req.url!, "http://localhost");
 		res.setHeader("content-type", "application/json");
-		if (u.pathname === "/v1/models" || u.pathname === "/models") {
+		if (u.pathname === "/v1/models") {
 			if (modelsRaw !== undefined) {
 				res.end(JSON.stringify(modelsRaw));
 				return;
@@ -58,21 +58,6 @@ export async function startMockServer(
 			res.statusCode = 404;
 			res.end("Not Found");
 		}
-	});
-	await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
-	const port = (server.address() as { port: number }).port;
-	return {
-		url: `http://127.0.0.1:${port}/v1`,
-		port,
-		close: () => closeServer(server),
-	};
-}
-
-/** A server that returns invalid JSON on /v1/models. */
-export async function startBadJsonServer(): Promise<MockServer> {
-	const server = createServer((_req, res) => {
-		res.setHeader("content-type", "application/json");
-		res.end("{not json");
 	});
 	await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
 	const port = (server.address() as { port: number }).port;

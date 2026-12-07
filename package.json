@@ -26,7 +26,7 @@
   },
   "scripts": {
     "smoke": "node scripts/smoke.ts",
-    "test": "node --test --experimental-test-coverage --test-reporter=spec test/",
-    "test:ci": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/"
+    "test": "node --test --experimental-test-coverage --test-reporter=spec test/*.test.ts",
+    "test:ci": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/*.test.ts"
   }
 }

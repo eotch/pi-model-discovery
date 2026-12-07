@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createFakeCtx, createFakePi, deadUrl, makeTempHome, startMockServer, withCleanEnv, type FakePi } from "./helpers.ts";
+import { createFakeCtx, createFakePi, deadUrl, makeTempHome, startMockServer, withCleanEnv, FakeUI, type FakePi } from "./helpers.ts";
 
 const MODELS = [
 	{ id: "model-a", name: "Model A" },
@@ -21,6 +21,11 @@ async function loadFactory(): Promise<(pi: FakePi["api"]) => Promise<void>> {
 	const mod = await import("../src/index.ts");
 	return mod.default as unknown as (pi: FakePi["api"]) => Promise<void>;
 }
+
+test("FakeUI.confirm defaults to false when the queue is empty", async () => {
+	const ui = new FakeUI();
+	assert.equal(await ui.confirm(), false);
+});
 
 test("startup: registers provider with discovered models; session_start notifies", async () =>
 	withCleanEnv(async () => {

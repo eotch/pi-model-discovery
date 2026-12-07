@@ -5,6 +5,15 @@ import { join } from "node:path";
 import { DEFAULT_CONFIG, globalConfigPath, loadConfig, saveConfig } from "../src/config.ts";
 import { makeTempHome, withCleanEnv } from "./helpers.ts";
 
+test("withCleanEnv restores env vars when the callback throws", async () => {
+	process.env.PI_MODEL_DISCOVERY_URL = "http://keep:1/v1";
+	await assert.rejects(withCleanEnv(async () => {
+		throw new Error("boom");
+	}), /boom/);
+	assert.equal(process.env.PI_MODEL_DISCOVERY_URL, "http://keep:1/v1", "env restored after throw");
+	delete process.env.PI_MODEL_DISCOVERY_URL;
+});
+
 test("loadConfig: built-in defaults with empty environment", () =>
 	withCleanEnv(() => {
 		const home = makeTempHome();
